@@ -4,10 +4,9 @@ Calls stats-service and news-service internally.
 """
 
 import os
-import json
 import logging
 import requests
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -18,26 +17,64 @@ NEWS_SERVICE = os.environ.get("NEWS_SERVICE_URL", "http://news-service:8080")
 
 # Simulated live NBA scores
 LIVE_SCORES = [
-    {"game_id": 1, "home": "Lakers", "away": "Celtics", "home_score": 108, "away_score": 102, "quarter": "4th", "time": "2:34", "arena": "Crypto.com Arena"},
-    {"game_id": 2, "home": "Warriors", "away": "Nuggets", "home_score": 96, "away_score": 99, "quarter": "3rd", "time": "8:15", "arena": "Chase Center"},
-    {"game_id": 3, "home": "Bucks", "away": "Heat", "home_score": 88, "away_score": 85, "quarter": "3rd", "time": "4:02", "arena": "Fiserv Forum"},
-    {"game_id": 4, "home": "Suns", "away": "Mavericks", "home_score": 112, "away_score": 115, "quarter": "OT", "time": "1:47", "arena": "Footprint Center"},
+    {
+        "game_id": 1,
+        "home": "Lakers",
+        "away": "Celtics",
+        "home_score": 108,
+        "away_score": 102,
+        "quarter": "4th",
+        "time": "2:34",
+        "arena": "Crypto.com Arena",
+    },
+    {
+        "game_id": 2,
+        "home": "Warriors",
+        "away": "Nuggets",
+        "home_score": 96,
+        "away_score": 99,
+        "quarter": "3rd",
+        "time": "8:15",
+        "arena": "Chase Center",
+    },
+    {
+        "game_id": 3,
+        "home": "Bucks",
+        "away": "Heat",
+        "home_score": 88,
+        "away_score": 85,
+        "quarter": "3rd",
+        "time": "4:02",
+        "arena": "Fiserv Forum",
+    },
+    {
+        "game_id": 4,
+        "home": "Suns",
+        "away": "Mavericks",
+        "home_score": 112,
+        "away_score": 115,
+        "quarter": "OT",
+        "time": "1:47",
+        "arena": "Footprint Center",
+    },
 ]
 
 
 @app.route("/")
 def index():
-    return jsonify({
-        "service": "scoreboard-api",
-        "version": "v1",
-        "description": "NBA Live Scoreboard — powered by Cilium eBPF networking",
-        "endpoints": [
-            "GET /scores — live game scores",
-            "GET /scores/<game_id> — single game detail with stats",
-            "GET /headlines — top NBA news",
-            "GET /health — health check",
-        ]
-    })
+    return jsonify(
+        {
+            "service": "scoreboard-api",
+            "version": "v1",
+            "description": "NBA Live Scoreboard — powered by Cilium eBPF networking",
+            "endpoints": [
+                "GET /scores — live game scores",
+                "GET /scores/<game_id> — single game detail with stats",
+                "GET /headlines — top NBA news",
+                "GET /health — health check",
+            ],
+        }
+    )
 
 
 @app.route("/health")

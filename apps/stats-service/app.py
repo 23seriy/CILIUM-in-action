@@ -5,7 +5,7 @@ Provides player statistics per game. Only scoreboard-api should call this.
 
 import os
 import logging
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -17,56 +17,112 @@ GAME_STATS = {
         "game_id": 1,
         "matchup": "Lakers vs Celtics",
         "leaders": [
-            {"player": "LeBron James", "team": "Lakers", "points": 32, "rebounds": 8, "assists": 11},
-            {"player": "Jayson Tatum", "team": "Celtics", "points": 28, "rebounds": 6, "assists": 5},
-            {"player": "Anthony Davis", "team": "Lakers", "points": 24, "rebounds": 14, "assists": 3},
-        ]
+            {
+                "player": "LeBron James",
+                "team": "Lakers",
+                "points": 32,
+                "rebounds": 8,
+                "assists": 11,
+            },
+            {
+                "player": "Jayson Tatum",
+                "team": "Celtics",
+                "points": 28,
+                "rebounds": 6,
+                "assists": 5,
+            },
+            {
+                "player": "Anthony Davis",
+                "team": "Lakers",
+                "points": 24,
+                "rebounds": 14,
+                "assists": 3,
+            },
+        ],
     },
     2: {
         "game_id": 2,
         "matchup": "Warriors vs Nuggets",
         "leaders": [
-            {"player": "Stephen Curry", "team": "Warriors", "points": 26, "rebounds": 4, "assists": 8},
-            {"player": "Nikola Jokic", "team": "Nuggets", "points": 31, "rebounds": 12, "assists": 9},
-            {"player": "Andrew Wiggins", "team": "Warriors", "points": 18, "rebounds": 5, "assists": 2},
-        ]
+            {
+                "player": "Stephen Curry",
+                "team": "Warriors",
+                "points": 26,
+                "rebounds": 4,
+                "assists": 8,
+            },
+            {
+                "player": "Nikola Jokic",
+                "team": "Nuggets",
+                "points": 31,
+                "rebounds": 12,
+                "assists": 9,
+            },
+            {
+                "player": "Andrew Wiggins",
+                "team": "Warriors",
+                "points": 18,
+                "rebounds": 5,
+                "assists": 2,
+            },
+        ],
     },
     3: {
         "game_id": 3,
         "matchup": "Bucks vs Heat",
         "leaders": [
-            {"player": "Giannis Antetokounmpo", "team": "Bucks", "points": 35, "rebounds": 11, "assists": 5},
+            {
+                "player": "Giannis Antetokounmpo",
+                "team": "Bucks",
+                "points": 35,
+                "rebounds": 11,
+                "assists": 5,
+            },
             {"player": "Jimmy Butler", "team": "Heat", "points": 22, "rebounds": 7, "assists": 6},
-            {"player": "Damian Lillard", "team": "Bucks", "points": 20, "rebounds": 3, "assists": 9},
-        ]
+            {
+                "player": "Damian Lillard",
+                "team": "Bucks",
+                "points": 20,
+                "rebounds": 3,
+                "assists": 9,
+            },
+        ],
     },
     4: {
         "game_id": 4,
         "matchup": "Suns vs Mavericks",
         "leaders": [
             {"player": "Kevin Durant", "team": "Suns", "points": 29, "rebounds": 6, "assists": 4},
-            {"player": "Luka Doncic", "team": "Mavericks", "points": 38, "rebounds": 9, "assists": 10},
+            {
+                "player": "Luka Doncic",
+                "team": "Mavericks",
+                "points": 38,
+                "rebounds": 9,
+                "assists": 10,
+            },
             {"player": "Devin Booker", "team": "Suns", "points": 25, "rebounds": 3, "assists": 7},
-        ]
-    }
+        ],
+    },
 }
 
 
 @app.route("/")
 def index():
-    return jsonify({
-        "service": "stats-service",
-        "version": "v1",
-        "description": "Internal NBA player statistics service",
-        "endpoints": [
-            "GET /api/stats — all game stats",
-            "GET /api/stats/game/<id> — stats for a specific game",
-            "GET /api/stats/player/<name> — stats for a specific player",
-            "POST /api/stats/update — update player stats (admin)",
-            "DELETE /api/stats/game/<id> — delete game stats (admin)",
-            "GET /health — health check",
-        ]
-    })
+    return jsonify(
+        {
+            "service": "stats-service",
+            "version": "v1",
+            "description": "Internal NBA player statistics service",
+            "endpoints": [
+                "GET /api/stats — all game stats",
+                "GET /api/stats/game/<id> — stats for a specific game",
+                "GET /api/stats/player/<name> — stats for a specific player",
+                "POST /api/stats/update — update player stats (admin)",
+                "DELETE /api/stats/game/<id> — delete game stats (admin)",
+                "GET /health — health check",
+            ],
+        }
+    )
 
 
 @app.route("/health")
