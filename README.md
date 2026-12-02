@@ -55,7 +55,7 @@ The demo uses three NBA microservices to showcase how Cilium enforces zero-trust
 ## 📋 What You'll Learn
 
 | Cilium Feature | What It Does | Demo Scenario |
-|---|---|---|
+| --- | --- | --- |
 | **kube-proxy Replacement** | eBPF handles service routing instead of iptables | Start cluster without kube-proxy entirely |
 | **L3/L4 Network Policy** | Allow/deny traffic by pod labels and ports | Only scoreboard-api → stats-service on port 8080 |
 | **L7 HTTP Policy** | Filter by HTTP method, path, and headers | Allow GET /api/stats, block POST and DELETE |
@@ -201,7 +201,7 @@ kubectl apply -f cilium/06-full-zero-trust.yaml
 Combines default-deny with explicit allow rules:
 
 | Source | Destination | Method | Verdict |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | scoreboard-api | stats-service | GET | ✅ ALLOWED |
 | scoreboard-api | stats-service | POST/DELETE | ❌ BLOCKED |
 | scoreboard-api | news-service | GET | ✅ ALLOWED |

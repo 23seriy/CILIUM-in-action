@@ -152,7 +152,6 @@ jobs:
         with:
           files: .
           config_file: .markdownlint.json
-        continue-on-error: true
 
   docs-check:
     name: Documentation Completeness

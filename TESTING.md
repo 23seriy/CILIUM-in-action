@@ -33,7 +33,7 @@ CI runs on every push and PR via `.github/workflows/validate.yml`:
 - `cilium-policy-validation` — structural check that `cilium/*.yaml` contain valid `CiliumNetworkPolicy` documents
 - `docker-lint` — hadolint on all Dockerfiles (fails CI on findings)
 - `python-lint` — install deps, compile, import smoke test, flake8, and black (all enforced)
-- `markdown-lint` — markdownlint against `.markdownlint.json`
+- `markdown-lint` — markdownlint against `.markdownlint.json` (enforced)
 - `docs-check` — required docs exist (README, LICENSE, CONTRIBUTING, etc.)
 - `script-syntax` — `bash -n` on each script
 
