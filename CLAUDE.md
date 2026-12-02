@@ -13,7 +13,7 @@ Hands-on demo of **Cilium** — eBPF-powered networking, security, and observabi
 
 ## Project Structure
 
-```
+```text
 apps/                  # Three NBA microservices
   scoreboard-api/      # Public-facing API (calls stats + news internally)
   stats-service/       # Internal stats service
@@ -21,12 +21,12 @@ apps/                  # Three NBA microservices
 cilium/                # Cilium network policies (numbered 01–06)
 k8s/                   # Base Kubernetes manifests (deployments, services, rogue-pod)
 scripts/               # Numbered automation scripts (01–05)
-docs/                  # Documentation
 ```
 
 ## Scripts Convention
 
 All scripts are in `scripts/` and numbered sequentially:
+
 - `01-install-prerequisites.sh` — Installs minikube, kubectl, cilium, hubble via Homebrew
 - `02-start-cluster.sh` — Creates Minikube cluster with Cilium CNI enabled
 - `03-deploy-app.sh` — Builds images and deploys the three microservices
@@ -55,7 +55,7 @@ Scripts use `#!/usr/bin/env bash` and `set -euo pipefail`.
 - Emoji prefixes in script output for readability (🐝, ✅, 🗑️)
 - Docker images are built locally in Minikube's Docker daemon (no registry push)
 
-# CLAUDE.md
+## Behavioral Guidelines
 
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
@@ -66,6 +66,7 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
 
 Before implementing:
+
 - State your assumptions explicitly. If uncertain, ask.
 - If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
@@ -88,12 +89,14 @@ Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, sim
 **Touch only what you must. Clean up only your own mess.**
 
 When editing existing code:
+
 - Don't "improve" adjacent code, comments, or formatting.
 - Don't refactor things that aren't broken.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it - don't delete it.
 
 When your changes create orphans:
+
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
 
@@ -104,12 +107,14 @@ The test: Every changed line should trace directly to the user's request.
 **Define success criteria. Loop until verified.**
 
 Transform tasks into verifiable goals:
+
 - "Add validation" → "Write tests for invalid inputs, then make them pass"
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
 For multi-step tasks, state a brief plan:
-```
+
+```text
 1. [Step] → verify: [check]
 2. [Step] → verify: [check]
 3. [Step] → verify: [check]
