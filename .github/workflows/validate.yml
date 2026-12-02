@@ -2,9 +2,9 @@ name: Validate
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -29,8 +29,8 @@ jobs:
         run: pip install yamllint
       - name: Lint manifests and policies
         run: |
-          find k8s -name '*.yaml' -print0 | xargs -0 yamllint -d relaxed
-          yamllint -d relaxed cilium/*.yaml
+          find k8s -name '*.yaml' -print0 | xargs -0 yamllint
+          yamllint cilium/*.yaml
 
   cilium-policy-validation:
     name: Cilium Policy Syntax
@@ -86,17 +86,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install hadolint
-        run: |
-          wget -q -O /tmp/hadolint https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64
-          chmod +x /tmp/hadolint
-          sudo mv /tmp/hadolint /usr/local/bin/hadolint
       - name: Lint Dockerfiles
-        run: |
-          hadolint apps/scoreboard-api/Dockerfile || true
-          hadolint apps/stats-service/Dockerfile || true
-          hadolint apps/news-service/Dockerfile || true
-        continue-on-error: true
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: Dockerfile
+          recursive: true
 
   script-syntax:
     name: Script Syntax Check
@@ -118,19 +112,36 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install linting tools
-        run: pip install flake8 black
+      - name: Install dependencies
+        run: |
+          pip install flake8 black
+          for app in apps/*/; do
+            pip install -r "$app/requirements.txt"
+          done
       - name: Compile-check apps
         run: |
           python -m py_compile apps/scoreboard-api/app.py
           python -m py_compile apps/stats-service/app.py
           python -m py_compile apps/news-service/app.py
-      - name: flake8 (advisory)
+      - name: Import smoke test
+        run: |
+          for app in apps/*/; do
+            python - "${app}app.py" <<'PY'
+          import importlib.util
+          import sys
+
+          path = sys.argv[1]
+          spec = importlib.util.spec_from_file_location("app", path)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          assert hasattr(module, "app"), f"no Flask app found in {path}"
+          print(f"OK {path}")
+          PY
+          done
+      - name: flake8
         run: flake8 apps/ --max-line-length=100
-        continue-on-error: true
-      - name: black --check (advisory)
-        run: black --check apps/
-        continue-on-error: true
+      - name: black --check
+        run: black --check --line-length 100 apps/
 
   markdown-lint:
     name: Markdown Linting

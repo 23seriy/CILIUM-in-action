@@ -12,27 +12,54 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("news-service")
 
 HEADLINES = [
-    {"id": 1, "headline": "LeBron James Records Triple-Double in Lakers Victory", "category": "game-recap", "breaking": False},
-    {"id": 2, "headline": "Jokic Edges Curry in MVP-Caliber Showdown", "category": "highlights", "breaking": False},
-    {"id": 3, "headline": "Giannis Drops 35 as Bucks Take 3-1 Series Lead", "category": "playoffs", "breaking": True},
-    {"id": 4, "headline": "Luka Doncic Forces OT with Clutch Three-Pointer", "category": "highlights", "breaking": True},
-    {"id": 5, "headline": "Trade Deadline: Three Blockbuster Deals Expected", "category": "trades", "breaking": False},
+    {
+        "id": 1,
+        "headline": "LeBron James Records Triple-Double in Lakers Victory",
+        "category": "game-recap",
+        "breaking": False,
+    },
+    {
+        "id": 2,
+        "headline": "Jokic Edges Curry in MVP-Caliber Showdown",
+        "category": "highlights",
+        "breaking": False,
+    },
+    {
+        "id": 3,
+        "headline": "Giannis Drops 35 as Bucks Take 3-1 Series Lead",
+        "category": "playoffs",
+        "breaking": True,
+    },
+    {
+        "id": 4,
+        "headline": "Luka Doncic Forces OT with Clutch Three-Pointer",
+        "category": "highlights",
+        "breaking": True,
+    },
+    {
+        "id": 5,
+        "headline": "Trade Deadline: Three Blockbuster Deals Expected",
+        "category": "trades",
+        "breaking": False,
+    },
 ]
 
 
 @app.route("/")
 def index():
-    return jsonify({
-        "service": "news-service",
-        "version": "v1",
-        "description": "Internal NBA news and headlines service",
-        "endpoints": [
-            "GET /api/news — all headlines",
-            "GET /api/news/breaking — breaking news only",
-            "GET /api/news/<id> — single headline",
-            "GET /health — health check",
-        ]
-    })
+    return jsonify(
+        {
+            "service": "news-service",
+            "version": "v1",
+            "description": "Internal NBA news and headlines service",
+            "endpoints": [
+                "GET /api/news — all headlines",
+                "GET /api/news/breaking — breaking news only",
+                "GET /api/news/<id> — single headline",
+                "GET /health — health check",
+            ],
+        }
+    )
 
 
 @app.route("/health")

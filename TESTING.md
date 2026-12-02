@@ -11,7 +11,7 @@ How to validate cilium-in-action locally before pushing.
 shellcheck -x scripts/*.sh
 
 # YAML manifests and policies
-yamllint -d relaxed k8s/ cilium/
+yamllint k8s/ cilium/   # uses .yamllint.yml
 
 # Python apps compile
 python -m py_compile apps/scoreboard-api/app.py
@@ -31,8 +31,8 @@ CI runs on every push and PR via `.github/workflows/validate.yml`:
 - `shellcheck` — script linting
 - `yaml-lint` — Kubernetes and policy YAML
 - `cilium-policy-validation` — structural check that `cilium/*.yaml` contain valid `CiliumNetworkPolicy` documents
-- `docker-lint` — hadolint on all Dockerfiles
-- `python-lint` — compile + flake8 + black (advisory)
+- `docker-lint` — hadolint on all Dockerfiles (fails CI on findings)
+- `python-lint` — install deps, compile, import smoke test, flake8, and black (all enforced)
 - `markdown-lint` — markdownlint against `.markdownlint.json`
 - `docs-check` — required docs exist (README, LICENSE, CONTRIBUTING, etc.)
 - `script-syntax` — `bash -n` on each script

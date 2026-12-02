@@ -1,0 +1,18 @@
+# yamllint config for Kubernetes manifests and Cilium policies.
+# Inherits the stricter `default` preset (not `relaxed`) so structural
+# problems — bad indentation, duplicate keys, syntax errors — fail CI.
+extends: default
+
+rules:
+  # Leading `---` is optional in this repo; keep it advisory only.
+  document-start:
+    level: warning
+  # Comments may sit above the document marker in multi-doc policy files.
+  comments-indentation: disable
+  # Keep long inline-mapping lines out of the failure path.
+  line-length:
+    level: warning
+    allow-non-breakable-inline-mappings: true
+  # Explicitly enforced at error level (already default errors, listed for intent).
+  indentation: enable
+  key-duplicates: enable
