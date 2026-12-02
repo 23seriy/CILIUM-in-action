@@ -192,3 +192,5 @@ Open an issue with:
 - The exact command that failed
 - Full output (paste in a fenced block)
 - `minikube version`, `cilium version`, macOS version
+
+<!-- verify required checks (temporary) -->
