@@ -7,7 +7,7 @@ The demo uses three NBA microservices to showcase how Cilium enforces zero-trust
 ![Cilium](https://img.shields.io/badge/Cilium-1.19-F8C517?logo=cilium&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-1.32-326CE5?logo=kubernetes&logoColor=white)
 ![Minikube](https://img.shields.io/badge/Minikube-local-F7B93E?logo=kubernetes&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
 ![eBPF](https://img.shields.io/badge/eBPF-kernel-FF6600?logoColor=white)
 
 > 📝 **Read the full walkthrough on Medium:** [Cilium in Action — eBPF-Powered Networking, Security, and Observability for Kubernetes](https://medium.com/@sergeiolshanetski/cilium-in-action-ebpf-powered-networking-security-and-observability-for-kubernetes-without-9a0decd90b74)
